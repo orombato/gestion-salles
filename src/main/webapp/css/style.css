@@ -1,0 +1,500 @@
+* { box-sizing: border-box; }
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #222;
+    margin: 0;
+}
+
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 1rem 2rem;
+}
+
+header h1 { margin: 0; font-size: 1.4rem; }
+
+nav {
+    background-color: #34495e;
+    padding: 0.5rem 2rem;
+}
+
+
+nav a {
+    color: #ecf0f1;
+    text-decoration: none;
+    margin-right: 1.5rem;
+    font-weight: 500;
+}
+
+nav a:hover { text-decoration: underline; }
+
+main {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+h2 { color: #2c3e50; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+}
+
+th, td {
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+th { background-color: #ecf0f1; color: #2c3e50; }
+tr:hover { background-color: #f9f9f9; }
+
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: #2980b9;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn:hover { background-color: #1f6391; }
+
+/* Nouveau : actions secondaires (Annuler) et destructives (Supprimer) */
+.btn-secondary { background-color: #7f8c8d; }
+.btn-secondary:hover { background-color: #626e6f; }
+
+.btn-danger { background-color: #c0392b; }
+.btn-danger:hover { background-color: #962d22; }
+
+.actions a { margin-right: 0.5rem; font-size: 0.85rem; }
+
+.form-group { margin-bottom: 1rem; }
+
+label { display: block; margin-bottom: 0.3rem; font-weight: 500; }
+
+input[type=text], input[type=email], input[type=tel],
+input[type=number], input[type=date], input[type=time], select {
+    width: 100%;
+    max-width: 400px;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+/* Nouveau : focus visible au clavier (accessibilite, norme WCAG 2.1 - 2.4.7) */
+input:focus, select:focus, .btn:focus, a:focus {
+    outline: 3px solid #7fb3d5;
+    outline-offset: 1px;
+}
+
+.alert {
+    padding: 0.8rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.alert-erreur {
+    background-color: #fdecea;
+    color: #922b21;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-succes {
+    background-color: #eafaf1;
+    color: #1e8449;
+    border: 1px solid #a9dfbf;
+}
+
+.card-home {
+    display: inline-block;
+    width: 220px;
+    padding: 1.5rem;
+    margin: 0.5rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    text-align: center;
+    text-decoration: none;
+    color: #2c3e50;
+}
+
+.card-home:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+
+/* Nouveau : petits ecrans - nav en colonne, tableaux defilables plutot que casses */
+@media (max-width: 600px) {
+    nav a {
+        display: block;
+        margin: 0.3rem 0;
+    }
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+.home-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.home-nav li {
+    display: inline-block;
+}
+
+/* Modale personnalisee (remplace window.confirm()) */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 1rem;
+    animation: fadeInOverlay 0.18s ease-out;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 460px;
+    animation: slideInModal 0.2s ease-out;
+    border-top: 5px solid #c0392b;
+}
+
+.modal-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.modal-title {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #c0392b;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.modal-title::before {
+    content: "";
+    width: 1.5rem;
+    height: 1.5rem;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23c0392b' d='M504 433.6L302.6 43.7C294.3 26.6 277.1 16 257.9 16h-3.8c-19.2 0-36.4 10.6-44.7 27.7L8 433.6C-4.2 457.7 13.2 488 39.9 488h432.2c26.7 0 44.1-30.3 31.9-54.4zM232 224v-48c0-4.4 3.6-8 8-8h32c4.4 0 8 3.6 8 8v48c0 4.4-3.6 8-8 8h-32c-4.4 0-8-3.6-8-8zm0 112v-16c0-6.6 5.4-12 12-12h44c6.6 0 12 5.4 12 12V336c0 6.6-5.4 12-12 12h-44c-6.6 0-12-5.4-12-12z'/></svg>");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: inline-block;
+}
+
+.modal-body {
+    padding: 1.25rem 1.5rem;
+    font-size: 0.98rem;
+    color: #333;
+    line-height: 1.55;
+}
+
+.modal-body strong {
+    color: #2c3e50;
+    display: block;
+    margin-top: 0.3rem;
+    padding: 0.5rem 0.75rem;
+    background-color: #fdf2e9;
+    border-left: 3px solid #e67e22;
+    border-radius: 4px;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+.modal-footer {
+    padding: 1rem 1.5rem 1.25rem;
+    border-top: 1px solid #ecf0f1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    background-color: #fafbfc;
+    border-radius: 0 0 10px 10px;
+}
+
+.modal-footer .btn {
+    min-width: 110px;
+    text-align: center;
+    padding: 0.55rem 1rem;
+}
+
+/* Animation accesible (prefers-reduced-motion: WCAG 2.1 Criterion 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+    .modal-overlay { animation: none; }
+    .modal { animation: none; }
+}
+
+@keyframes fadeInOverlay {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes slideInModal {
+    from { opacity: 0; transform: translateY(-20px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ============================================================
+   NOUVELLES REGLES : auth + header utilisateur + login/register
+   ============================================================ */
+
+/* ---- Header avec la partie "Connecte en tant que" ---- */
+.app-header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 1rem 2rem;
+}
+.app-header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.app-header h1 { margin: 0; font-size: 1.4rem; }
+.app-header .slogan {
+    margin: 0.8rem 0 0;
+    color: #ecf0f1;
+    opacity: 0.92;
+    font-size: 0.95rem;
+}
+
+.app-user-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+}
+.app-user-salut { color: #bdc3c7; font-size: 0.82rem; }
+.app-user-name { color: #fff; font-weight: 600; }
+
+/* Badges roles */
+.badge {
+    display: inline-block;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.badge-admin  { background-color: #e74c3c; color: white; }
+.badge-gest   { background-color: #f39c12; color: #2c3e50; }
+.badge-user   { background-color: #3498db; color: white; }
+
+/* Boutons encore plus petits (header) */
+.btn-small {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.82rem;
+}
+
+/* ---- Barre de navigation ---- */
+.app-nav {
+    background-color: #34495e;
+    padding: 0.6rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+.app-nav a {
+    color: #ecf0f1;
+    text-decoration: none;
+    margin-right: 1.2rem;
+    font-weight: 500;
+    padding: 0.25rem 0.35rem;
+    border-radius: 4px;
+    transition: background-color 0.15s;
+}
+.app-nav a:hover            { background-color: rgba(255,255,255,0.12); }
+.app-nav a.nav-disabled     { color: #95a5a6; cursor: not-allowed; }
+.app-nav a.nav-disabled:hover { background-color: transparent; }
+
+/* ---- Container principal ---- */
+.container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+
+/* ---- Alert type INFO (non utilisee jusqu'a present) ---- */
+.alert-info {
+    background-color: #eaf2f8;
+    color: #21618c;
+    border-left: 4px solid #3498db;
+}
+.alert-info code {
+    background: white;
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    font-size: 0.88rem;
+    color: #2c3e50;
+}
+
+/* ---- Bouton Annuler deja existant : .btn-secondary est defini plus haut ---- */
+.form-footer-text { font-size: 0.9rem; }
+
+/* ---- Page Login / Register centree ---- */
+.login-container { max-width: 520px; margin-top: 2.5rem; }
+.login-card { box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+
+/* ---- Cartes home : amelioration visuelle ---- */
+.card-home-emoji {
+    font-size: 2.4rem;
+    margin-bottom: 0.5rem;
+}
+.home-titre { margin-top: 0.5rem; }
+
+/* ---- Rappel des permissions en fin d'index.jsp ---- */
+.permissions-reminder { margin-top: 2.5rem; }
+.permissions-reminder h3 {
+    margin: 0 0 1rem; color: #2c3e50; font-size: 1.1rem;
+    border-bottom: 2px solid #ecf0f1; padding-bottom: 0.5rem;
+}
+.table-perm {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 0.92rem;
+}
+.table-perm th {
+    background-color: #2c3e50; color: white;
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+    font-weight: 600;
+}
+.table-perm td {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid #ecf0f1;
+}
+.table-perm tr:nth-child(even) td { background-color: #fafbfc; }
+.table-perm tr:hover td { background-color: #f4f6f8; }
+
+/* ============================================================
+   ICÔNES SVG INLINE (aucune bibliothèque externe)
+   Utilisation : <span class="icon icon-NOM"></span>
+   ============================================================ */
+
+.icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.15em;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin-right: 0.35em;
+}
+
+/* Couleur : blanc (pour header, nav, boutons bleus/rouges/gris) */
+.icon-white { filter: brightness(0) invert(1); }
+
+/* Couleur : bleu sombre (#2c3e50) pour cartes home / titres */
+.icon-dark  { filter: invert(19%) sepia(19%) saturate(906%) hue-rotate(162deg) brightness(94%) contrast(88%); }
+
+/* --- 1. Icône ÉCOLE (building) --- */
+.icon-school {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%232c3e50' d='M256 32L32 160v320h128V320h192v160h128V160L256 32zM160 288H96v-64h64v64zm0-128H96v-64h64v64zm96 128h-64v-64h64v64zm0-128h-64v-64h64v64zm96 128h-64v-64h64v64zm0-128h-64v-64h64v64zm96 128h-64v-64h64v64zm0-128h-64v-64h64v64z'/></svg>");
+}
+
+/* --- 2. Icône ACCUEIL (maison) --- */
+.icon-home {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'><path fill='%23ecf0f1' d='M575 287.4L527 336c-3 2.8-7 4.4-11 4.4-8.8 0-16-7.2-16-16v-78.9L346.9 489.8c-3 4.2-10.8 4.2-13.8 0L288 447.6V500c0 6.6-5.4 12-12 12H172c-6.6 0-12-5.4-12-12V362.4L114.8 398c-4.3 5-11.4 5.3-16 .7L1 287.4c-5.3-5.5-1.6-14.4 5.8-14.4H84V120c0-6.6 5.4-12 12-12h44c6.6 0 12 5.4 12 12v114.2h116V60c0-6.6 5.4-12 12-12h56c6.6 0 12 5.4 12 12v174.2H452V120c0-6.6 5.4-12 12-12h44c6.6 0 12 5.4 12 12v153h77.2c7.4 0 11.2 8.9 5.8 14.4z'/></svg>");
+}
+
+/* --- 3. Icône PROFESSEUR (utilisateur cravate) --- */
+.icon-prof {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'><path fill='%232c3e50' d='M313.6 246.4c-9.6-9.6-9.6-25.6 0-35.2L320 204.8V416c0 17.7-14.3 32-32 32H160c-17.7 0-32-14.3-32-32V204.8l6.4 6.4c9.6 9.6 25.6 9.6 35.2 0L224 156.8l54.4 89.6zm80-188.8l-105.6 67.2c-6.4 3.2-12.8 3.2-19.2 0L163.2 57.6C147.2 48 128 60.8 128 80v76.8c0 9.6 6.4 19.2 16 22.4l-41.6 134.4c-3.2 9.6 3.2 19.2 12.8 22.4 9.6 3.2 19.2-3.2 22.4-12.8L160 166.4l64-38.4 64 38.4 22.4 156.8c3.2 9.6 12.8 16 22.4 12.8 9.6-3.2 16-12.8 12.8-22.4L304 179.2c9.6-3.2 16-12.8 16-22.4V80c0-19.2-19.2-32-35.2-22.4z'/></svg>");
+}
+
+/* --- 4. Icône SALLE (porte ouverte) --- */
+.icon-salle {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'><path fill='%232c3e50' d='M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64H64zM96 64H288c8.8 0 16 7.2 16 16V432c0 8.8-7.2 16-16 16H96c-8.8 0-16-7.2-16-16V80c0-8.8 7.2-16 16-16zm176 256a24 24 0 1 1 0 48 24 24 0 1 1 0-48zM544 0c-17.7 0-32 14.3-32 32V480c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32z'/></svg>");
+}
+
+/* --- 5. Icône OCCUPATION (calendrier) --- */
+.icon-occ {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'><path fill='%232c3e50' d='M152 64h24v24c0 4.4 3.6 8 8 8h16c4.4 0 8-3.6 8-8V64h64v24c0 4.4 3.6 8 8 8h16c4.4 0 8-3.6 8-8V64h24c4.4 0 8-3.6 8-8V24c0-4.4-3.6-8-8-8H40c-4.4 0-8 3.6-8 8v32c0 4.4 3.6 8 8 8h112zm128 144v48h-96v-48c0-4.4-3.6-8-8-8h-48c-4.4 0-8 3.6-8 8v48H32v-96h384v96h-88v-48c0-4.4-3.6-8-8-8h-48c-4.4 0-8 3.6-8 8zm168-128H416v400c0 22.1-17.9 40-40 40H24c-22.1 0-40-17.9-40-40V80H-8c-4.4 0-8-3.6-8-8V40c0-4.4 3.6-8 8-8h128c-4.4 0-8-3.6-8-8V8c0-4.4 3.6-8 8-8h48c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8h-16v24h144V8c0-4.4 3.6-8 8-8h48c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8h-16v24h112c4.4 0 8 3.6 8 8v32c0 4.4-3.6 8-8 8z'/></svg>");
+}
+
+/* --- 6. Icône PLUS (ajouter) --- */
+.icon-plus {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='white' d='M256 80c-13.3 0-24 10.7-24 24v128H104c-13.3 0-24 10.7-24 24v48c0 13.3 10.7 24 24 24h128v128c0 13.3 10.7 24 24 24h48c13.3 0 24-10.7 24-24V328h128c13.3 0 24-10.7 24-24v-48c0-13.3-10.7-24-24-24H328V104c0-13.3-10.7-24-24-24h-48z'/></svg>");
+}
+
+/* --- 7. Icône RECHERCHER --- */
+.icon-search {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='white' d='M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7h-16.5c28.9-33.3 46.2-77.3 46.2-125.1C418 122.3 339.7 44 242.6 44 145.5 44 67.2 122.3 67.2 219.4c0 97.1 78.3 175.4 175.4 175.4 47.8 0 91.8-17.3 125.1-46.2v16.5c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM242.6 360c-77.5 0-140.6-63.1-140.6-140.6s63.1-140.6 140.6-140.6 140.6 63.1 140.6 140.6-63.1 140.6-140.6 140.6z'/></svg>");
+}
+
+/* --- 8. Icône MODIFIER (crayon) --- */
+.icon-edit {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='white' d='M497.9 142.1l-46.1 46.1c-4.7 4.7-12.3 4.7-17 0l-111-111c-4.7-4.7-4.7-12.3 0-17l46.1-46.1c18.7-18.7 49.1-18.7 67.9 0l60.1 60.1c18.8 18.7 18.8 49.1 0 67.9zM284.2 99.8L21.6 362.4.4 483.9c-2.9 16.4 11.4 30.6 27.8 27.6l121.6-21.2 262.6-262.6c4.7-4.7 4.7-12.3 0-17l-128.2-128.2c-4.7-4.7-12.3-4.7-17 0zM81.2 409.8l-32.1 5.6 5.6-32.1 184.8-184.8 26.5 26.5L81.2 409.8z'/></svg>");
+}
+
+/* --- 9. Icône SUPPRIMER (poubelle) --- */
+.icon-trash {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'><path fill='white' d='M0 84V56c0-13.3 10.7-24 24-24h112l9.4-18.7c4-8 12.3-13.3 21.4-13.3h114.3c9.1 0 17.4 5.3 21.4 13.3L312 32h112c13.3 0 24 10.7 24 24v28c0 22.1-17.9 40-40 40H40C17.9 124 0 106.1 0 84zm416 56v296c0 30.9-25.1 56-56 56H88c-30.9 0-56-25.1-56-56V140h384zM176 240v176c0 8.8 7.2 16 16 16h48c8.8 0 16-7.2 16-16V240c0-8.8-7.2-16-16-16h-48c-8.8 0-16 7.2-16 16zm-128 0v176c0 8.8 7.2 16 16 16h48c8.8 0 16-7.2 16-16V240c0-8.8-7.2-16-16-16H64c-8.8 0-16 7.2-16 16zm288 0v176c0 8.8 7.2 16 16 16h48c8.8 0 16-7.2 16-16V240c0-8.8-7.2-16-16-16h-48c-8.8 0-16 7.2-16 16z'/></svg>");
+}
+
+/* --- 10. Icône CADENAS (login) --- */
+.icon-lock {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'><path fill='white' d='M400 224h-24v-72C376 68.2 307.8 0 224 0S72 68.2 72 152v72H48c-26.5 0-48 21.5-48 48v192c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V272c0-26.5-21.5-48-48-48zm-264-72c0-57.4 46.6-104 104-104s104 46.6 104 104v72H136v-72zm104 168c-22.1 0-40-17.9-40-40s17.9-40 40-40 40 17.9 40 40-17.9 40-40 40z'/></svg>");
+}
+
+/* --- 11. Icône CRÉER COMPTE (stylo + utilisateur) --- */
+.icon-userplus {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 512'><path fill='white' d='M624 208h-48v-48c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v48h-48c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h48v48c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-48h48c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16zm-112 86.4V464c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V294.4c0-45 31.6-82.2 73.7-95.7 15.5-5 32.1-.8 46.3 9.2l39.6 27.7c8.2 5.8 19.3 5.8 27.5 0l39.6-27.7c14.2-10 30.9-14.2 46.3-9.2 42.1 13.5 73.7 50.7 73.7 95.7zM224 256c-44.2 0-80-35.8-80-80s35.8-80 80-80 80 35.8 80 80-35.8 80-80 80z'/></svg>");
+}
+
+/* --- 12. Icône ENREGISTRER (disquette) --- */
+.icon-save {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'><path fill='white' d='M433.941 129.941l-83.882-83.882A48 48 0 0 0 316.118 32H48C21.49 32 0 53.49 0 80v352c0 26.51 21.49 48 48 48h352c26.51 0 48-21.49 48-48V163.882a48 48 0 0 0-14.059-33.941zM224 416c-35.346 0-64-28.654-64-64s28.654-64 64-64 64 28.654 64 64-28.654 64-64 64zm96-304V96h48l48 48v16h-96z'/></svg>");
+}
+
+/* --- 13. Icône ANNULER / RETOUR (flèche gauche) --- */
+.icon-back {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='white' d='M216.4 405.3L52.1 241 216.4 76.7c10.8-10.8 28.7-3.2 28.7 11.7V192h180c11 0 20 9 20 20v88c0 11-9 20-20 20H245.1v103.7c0 14.8-17.9 22.5-28.7 11.6z'/></svg>");
+}
+
+/* --- 14. Icône LISTE (pour boutons Retour à la liste) --- */
+.icon-list {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='white' d='M80 368H16a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h64a16 16 0 0 0 16-16v-64a16 16 0 0 0-16-16zm0-320H16A16 16 0 0 0 0 64v64a16 16 0 0 0 16 16h64a16 16 0 0 0 16-16V64a16 16 0 0 0-16-16zm0 160H16a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h64a16 16 0 0 0 16-16v-64a16 16 0 0 0-16-16zm416 176H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16zm0-320H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16zm0 160H176a16 16 0 0 0-16 16v32a16 16 0 0 0 16 16h320a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16z'/></svg>");
+}
+
+/* --- Ajustements spécifiques --- */
+.card-home-icon {
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto 0.75rem;
+    display: block;
+}
+
+/* Boutons : espacement icône + texte */
+.btn .icon { margin-right: 0.4rem; }
+
+/* Pour header + nav : forcer le blanc */
+header .icon,
+nav .icon,
+.app-header .icon,
+.app-nav .icon {
+    filter: brightness(0) invert(1);
+}

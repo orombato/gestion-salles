@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>Gestion des Salles de Classe</display-name>
+
+    <!-- ========================================================= -->
+    <!-- FILTRES (executes dans l'ordre de declaration ci-dessous) -->
+    <!-- ========================================================= -->
+
+    <!-- 1. Encode UTF-8 : s'assure que request.getParameter() retourne
+            bien les caracteres accentues corrects, quel que soit le
+            navigateur client. -->
+    <filter>
+        <filter-name>EncodingFilter</filter-name>
+        <filter-class>com.gestion.servlet.EncodingFilter</filter-class>
+        <init-param>
+            <param-name>encoding</param-name>
+            <param-value>UTF-8</param-value>
+        </init-param>
+        <init-param>
+            <param-name>forceEncoding</param-name>
+            <param-value>true</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>EncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- ========================================================= -->
+    <!-- Page de demarrage / Timeout session                       -->
+    <!-- ========================================================= -->
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <!-- Demande au navigateur d'envoyer le cookie JSESSIONID
+                 seulement en HTTPS (si le serveur le supporte) et de
+                 ne pas le rendre lisible par JS (protection XSS). -->
+            <http-only>true</http-only>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <!-- ========================================================= -->
+    <!-- Pages d'erreur                                            -->
+    <!-- ========================================================= -->
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/index.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/index.jsp</location>
+    </error-page>
+
+    <!-- ========================================================= -->
+    <!-- Gestion des langues (toutes les JSP servies en UTF-8)     -->
+    <!-- ========================================================= -->
+
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+            <default-content-type>text/html; charset=UTF-8</default-content-type>
+        </jsp-property-group>
+    </jsp-config>
+
+</web-app>

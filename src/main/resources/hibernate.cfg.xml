@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- Connexion JDBC : adapte user/password/port si besoin -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/gestion_salles?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC&amp;characterEncoding=UTF-8</property>
+        <property name="hibernate.connection.username">fify</property>
+        <property name="hibernate.connection.password">14@Sisoma!</property>
+
+        <!-- Dialecte MySQL (Hibernate 6 detecte automatiquement la version du serveur) -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+
+        <!-- Pool de connexions interne (suffisant en dev ; HikariCP recommande en prod) -->
+        <property name="hibernate.connection.pool_size">10</property>
+
+        <!-- Genere/complete automatiquement les tables a partir des entites -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Logs SQL (utile en dev, a passer a false en prod) -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Mapping des entites -->
+        <mapping class="com.gestion.model.Prof"/>
+        <mapping class="com.gestion.model.Salle"/>
+        <mapping class="com.gestion.model.Occuper"/>
+
+    </session-factory>
+</hibernate-configuration>
